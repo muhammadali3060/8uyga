@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ model.model_name }} mashinalari</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}">AvtoBaza</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3">
+            <h5>Brendlar</h5>
+            <div class="list-group">
+                <a href="{% url 'index' %}" class="list-group-item list-group-item-action">Barchasi</a>
+                {% for m in models %}
+                <a href="{% url 'car_by_model' m.id %}"
+                   class="list-group-item list-group-item-action {% if m.id == model.id %}active{% endif %}">
+                    {{ m.model_name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <h3>{{ model.model_name }} modellari</h3>
+            <hr>
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                {% for car in cars %}
+                <div class="col">
+                    <div class="card h-100 shadow-sm">
+                        {% if car.car_image %}
+                            <img src="{{ car.car_image.url }}" class="card-img-top" alt="{{ car.car_name }}" style="height: 180px; object-fit: cover;">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ car.car_name }}</h5>
+                            <p class="text-primary fw-bold">${{ car.car_price }}</p>
+                        </div>
+                        <div class="card-footer bg-white border-top-0">
+                            <a href="{% url 'car_detail' car.id %}" class="btn btn-outline-primary btn-sm w-100">Batafsil</a>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="alert alert-info">Kechirasiz, hozircha {{ model.model_name }} brendiga oid mashinalar yo'q.</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
